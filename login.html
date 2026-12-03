@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Brand Connect – Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#f97316;--o2:#f0441b;--bg:#1a1a1a;--field:#232323;--edge:#363636;--mut:#a8a8a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font:400 14px/1.5 "Inter",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.left{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:36px 40px;overflow:hidden;
+background:radial-gradient(circle at 88% 4%,rgba(255,170,90,.55),transparent 22%),linear-gradient(160deg,#f97316 0%,#f2522a 45%,#a8402a 78%,#5c2a1e 100%)}
+.logo{display:flex;align-items:center;gap:12px;font:400 18px "Archivo Black",sans-serif;color:#fff;text-decoration:none}
+.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#fdf1e8;color:var(--o);font:400 17px "Archivo Black",sans-serif;letter-spacing:-1px}
+.hero h1{margin:0 0 14px;max-width:780px;font:400 40px/1.08 "Archivo Black",sans-serif}
+.hero p{margin:0;max-width:390px;font-size:16px;line-height:1.65;color:rgba(255,255,255,.92)}
+.foot{font-size:13px;color:rgba(255,255,255,.8)}
+.right{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.box{width:100%;max-width:404px}
+.box h2{margin:0 0 6px;font:400 28px/1.2 "Archivo Black",sans-serif}
+.sub{margin:0 0 30px;color:var(--mut)}
+form[hidden]{display:none}
+label{display:block;margin:0 0 6px;font:500 11px "Inter",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#c9c9c9}
+.f{position:relative;margin-bottom:16px}
+input,select{width:100%;height:46px;padding:0 16px;border:1px solid var(--edge);border-radius:6px;background:var(--field);color:#fff;font:400 14px "Inter",sans-serif;outline:none}
+input::placeholder{color:#777}
+input:focus,select:focus{border-color:var(--o)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.eye{position:absolute;right:6px;bottom:0;display:grid;place-items:center;width:40px;height:46px;border:0;background:none;color:#8d8d8d;cursor:pointer}
+.eye:hover{color:#fff}.eye svg{width:18px;height:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:4px;border:0;border-radius:6px;background:var(--o);color:#111;font:600 14px "Inter",sans-serif;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn svg{width:16px;height:16px}
+.links{margin:24px 0 0;color:var(--mut)}
+.links p{margin:0 0 8px}
+.links a,.links button{padding:0;border:0;background:none;font:inherit;cursor:pointer;text-decoration:none}
+.or{color:var(--o);font-weight:600}
+.sw{color:#fff;font-weight:700}
+.links a:hover,.links button:hover{text-decoration:underline}
+.msg{margin-top:14px;min-height:20px;font-size:13px;color:#fbbf24}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.left{min-height:280px;padding:28px 24px}.hero h1{font-size:28px}.hero{margin:40px 0 24px}.foot{display:none}.right{padding:36px 22px 48px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+<aside class="left">
+<a class="logo" href="index.html"><span class="mark">bc</span>Brand Connect</a>
+<div class="hero"><h1>Connecting Businesses. Building Brands.</h1><p>Access your member dashboard to track referrals, manage your wallet, and grow your network.</p></div>
+<div class="foot">Connecting Businesses. Building Brands. Creating Success.</div>
+</aside>
+<main class="right"><div class="box">
+
+<form id="login" novalidate>
+<h2>Welcome back</h2><p class="sub">Sign in to access your dashboard.</p>
+<div class="f"><label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="f"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" data-eye="lp" aria-label="Show password"></button></div>
+<button class="btn" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="links"><p><a class="or" href="#forgot">Forgot your password?</a></p><p>Don’t have an account? <button type="button" class="sw" data-go="signup">Sign up</button></p></div>
+<div class="msg" role="status"></div>
+</form>
+
+<form id="signup" novalidate hidden>
+<h2>Create your account</h2><p class="sub">Join the Brand Connect community.</p>
+<div class="f"><label for="sn">Full name</label><input id="sn" type="text" autocomplete="name" placeholder="Juan dela Cruz"></div>
+<div class="f"><label for="se">Email</label><input id="se" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="f"><label for="sp">Password</label><input id="sp" type="password" autocomplete="new-password" placeholder="Create a password"><button type="button" class="eye" data-eye="sp" aria-label="Show password"></button></div>
+<div class="f"><label for="sc">Confirm password</label><input id="sc" type="password" autocomplete="new-password" placeholder="Repeat your password"><button type="button" class="eye" data-eye="sc" aria-label="Show password"></button></div>
+<div class="row"><div class="f"><label for="co">Country</label><select id="co"><option>Philippines</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Singapore</option><option>Malaysia</option><option>United Arab Emirates</option><option>Other</option></select></div>
+<div class="f"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" placeholder="Mobile number"></div></div>
+<div class="f"><label for="rc">Referral code (optional)</label><input id="rc" type="text" placeholder="e.g. DEXT4B9K2"></div>
+<button class="btn" type="submit">Create account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="links"><p>Already a member? <button type="button" class="sw" data-go="login">Sign in</button></p></div>
+<div class="msg" role="status"></div>
+</form>
+
+</div></main></div>
+<script>
+(function(){
+var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+document.querySelectorAll('.eye').forEach(function(b){
+  b.innerHTML=EYE;
+  b.addEventListener('click',function(){var i=document.getElementById(b.getAttribute('data-eye'));var show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password');});
+});
+var forms={login:document.getElementById('login'),signup:document.getElementById('signup')};
+function show(v){
+  if(!forms[v]){v='login';}
+  Object.keys(forms).forEach(function(k){forms[k].hidden=(k!==v);});
+  document.title=v==='signup'?'Brand Connect – Create account':'Brand Connect – Sign in';
+  if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v);}catch(e){}}
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'));});});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+show(location.hash.slice(1));
+function start(email){
+  /* Placeholder session: replace with real authentication from your backend. */
+  try{localStorage.setItem('bc_session',JSON.stringify({email:email,t:Date.now()}));}catch(e){}
+  var n=new URLSearchParams(location.search).get('next');
+  location.href=(n&&/^[\w-]+\.html$/.test(n))?n:'index.html';
+}
+function say(f,t){f.querySelector('.msg').textContent=t;}
+forms.login.addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('le').value.trim(),pw=document.getElementById('lp').value;
+  if(!em||!pw){say(forms.login,'Please enter your email and password.');return;}
+  start(em);
+});
+forms.signup.addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('sn').value.trim(),em=document.getElementById('se').value.trim(),p=document.getElementById('sp').value,c=document.getElementById('sc').value;
+  if(!n||!em||!p){say(forms.signup,'Please fill in your name, email and password.');return;}
+  if(p!==c){say(forms.signup,'Passwords do not match.');return;}
+  start(em);
+});
+})();
+</script></body></html>
