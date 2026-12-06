@@ -37,6 +37,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 .msg{margin-top:14px;min-height:20px;font-size:13px;color:#fbbf24}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.left{min-height:280px;padding:28px 24px}.hero h1{font-size:28px}.hero{margin:40px 0 24px}.foot{display:none}.right{padding:36px 22px 48px}}
 @media(max-width:420px){.row{grid-template-columns:1fr}}
+.rm{display:flex;align-items:center;gap:8px;margin:-4px 0 16px;font:400 13px "Inter",sans-serif;letter-spacing:0;text-transform:none;color:#c9c9c9;cursor:pointer}.rm input{width:16px;height:16px;padding:0;accent-color:var(--o);cursor:pointer}
 </style></head><body>
 <div class="wrap">
 <aside class="left">
@@ -48,8 +49,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 
 <form id="login" novalidate>
 <h2>Welcome back</h2><p class="sub">Sign in to access your dashboard.</p>
-<div class="f"><label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="you@example.com"></div>
-<div class="f"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" data-eye="lp" aria-label="Show password"></button></div>
+<div class="f"><label for="le">Email</label><input id="le" name="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+<div class="f"><label for="lp">Password</label><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" data-eye="lp" aria-label="Show password"></button></div>
+<label class="rm" for="rm"><input type="checkbox" id="rm" checked>Remember me on this device</label>
 <button class="btn" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="links"><p><a class="or" href="#forgot">Forgot your password?</a></p><p>Don’t have an account? <button type="button" class="sw" data-go="signup">Sign up</button></p></div>
 <div class="msg" role="status"></div>
@@ -87,25 +89,33 @@ function show(v){
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'));});});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
 show(location.hash.slice(1));
-function start(email){
+function start(email,role){
   /* Placeholder session: replace with real authentication from your backend. */
-  try{localStorage.setItem('bc_session',JSON.stringify({email:email,t:Date.now()}));}catch(e){}
+  try{localStorage.setItem('bc_session',JSON.stringify({email:email,role:role,t:Date.now()}));}catch(e){}
   var n=new URLSearchParams(location.search).get('next');
-  location.href=(n&&/^[\w-]+\.html$/.test(n))?n:'index.html';
+  var ok=n&&/^[\w-]+\.html$/.test(n)&&(role==='admin'||n!=='admin.html');
+  location.href=ok?n:(role==='admin'?'admin.html':'dashboard.html');
 }
+var AH='b936aa37d263b2518177e19b4a87a4764898fcb332faefeb502be5cb384f31eb';
+function hash(s){var c=window.crypto&&crypto.subtle;if(!c)return Promise.resolve('');return c.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');});}
+var RK='bc_remember_email';
+try{var re=localStorage.getItem(RK);if(re){document.getElementById('le').value=re;document.getElementById('rm').checked=true;var pi=document.getElementById('lp');if(pi&&location.hash.slice(1)!=='signup'){setTimeout(function(){pi.focus();},0);}}}catch(e){}
+function remember(em,on){try{if(on){localStorage.setItem(RK,em);}else{localStorage.removeItem(RK);}}catch(e){}}
 function say(f,t){f.querySelector('.msg').textContent=t;}
 forms.login.addEventListener('submit',function(e){
   e.preventDefault();
   var em=document.getElementById('le').value.trim(),pw=document.getElementById('lp').value;
   if(!em||!pw){say(forms.login,'Please enter your email and password.');return;}
-  start(em);
+  remember(em,document.getElementById('rm').checked);
+  hash('bc-admin-v1|'+em.toLowerCase()+'|'+pw).then(function(h){start(em,h&&h===AH?'admin':'member');});
 });
 forms.signup.addEventListener('submit',function(e){
   e.preventDefault();
   var n=document.getElementById('sn').value.trim(),em=document.getElementById('se').value.trim(),p=document.getElementById('sp').value,c=document.getElementById('sc').value;
   if(!n||!em||!p){say(forms.signup,'Please fill in your name, email and password.');return;}
   if(p!==c){say(forms.signup,'Passwords do not match.');return;}
-  start(em);
+  remember(em,true);
+  start(em,'member');
 });
 })();
 </script></body></html>
